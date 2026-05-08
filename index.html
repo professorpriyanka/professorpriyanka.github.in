@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dr. Priyanka Sharma – Academic Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #0e0e0e;
+    --bg: #f5f0e8;
+    --cream: #ede7d9;
+    --rust: #b5451b;
+    --gold: #c8922a;
+    --muted: #6b6157;
+    --border: #cfc5b4;
+    --white: #faf7f2;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 3rem;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1rem;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--rust);
+  }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--rust); }
+
+  /* ── HERO ── */
+  header {
+    min-height: 100vh;
+    padding: 100px 3rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; top: -120px; right: -180px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,146,42,.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--rust);
+    display: inline-block; margin-bottom: 1.2rem;
+    padding-bottom: .4rem; border-bottom: 1px solid var(--rust);
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.05; letter-spacing: -.02em;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+  h1 span { color: var(--rust); }
+  .hero-tagline {
+    font-size: 1.15rem; font-style: italic; font-weight: 300;
+    color: var(--muted); max-width: 480px;
+    margin-bottom: 2rem;
+  }
+  .hero-ids {
+    display: flex; flex-wrap: wrap; gap: .8rem;
+  }
+  .id-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: .68rem; letter-spacing: .08em;
+    background: var(--cream); border: 1px solid var(--border);
+    padding: .35rem .9rem; border-radius: 2px;
+    color: var(--muted);
+  }
+  .id-pill strong { color: var(--ink); }
+
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    align-self: start;
+    margin-top: 2rem;
+  }
+  .stat-box {
+    background: var(--white);
+    padding: 2rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.8rem; font-weight: 800;
+    color: var(--rust); line-height: 1;
+    margin-bottom: .3rem;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: .65rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 6rem 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+  section:last-child { border-bottom: none; }
+
+  .section-header {
+    display: flex; align-items: baseline; gap: 1.2rem;
+    margin-bottom: 3.5rem;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: .7rem; color: var(--rust); letter-spacing: .1em;
+  }
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: clamp(1.6rem, 2.5vw, 2rem);
+    letter-spacing: -.01em;
+  }
+  .section-rule {
+    flex: 1; height: 1px; background: var(--border);
+    margin-left: .5rem; align-self: center;
+  }
+
+  /* ── OBJECTIVE ── */
+  .objective-text {
+    max-width: 760px;
+    font-size: 1.2rem; font-style: italic; font-weight: 300;
+    color: var(--ink);
+    border-left: 3px solid var(--gold);
+    padding-left: 2rem;
+    line-height: 1.9;
+  }
+
+  /* ── EMPLOYMENT ── */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: .5rem; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+  .timeline-item {
+    position: relative; margin-bottom: 2.8rem;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity .5s, transform .5s;
+  }
+  .timeline-item.visible { opacity: 1; transform: none; }
+  .timeline-dot {
+    position: absolute; left: -2rem; top: .55rem;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--rust);
+    transform: translateX(-4px);
+  }
+  .timeline-period {
+    font-family: 'DM Mono', monospace;
+    font-size: .68rem; color: var(--rust); letter-spacing: .08em;
+    margin-bottom: .3rem;
+  }
+  .timeline-role {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600; font-size: 1.05rem;
+  }
+  .timeline-org { color: var(--muted); font-style: italic; }
+
+  /* ── EDUCATION ── */
+  .edu-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .edu-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .edu-card:hover { border-color: var(--gold); box-shadow: 4px 4px 0 var(--gold); }
+  .edu-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%; background: var(--rust);
+  }
+  .edu-degree {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 1rem; margin-bottom: .4rem;
+    color: var(--ink);
+  }
+  .edu-inst { color: var(--muted); font-style: italic; font-size: .95rem; }
+  .edu-year {
+    font-family: 'DM Mono', monospace;
+    font-size: .7rem; color: var(--rust); margin-top: .6rem;
+  }
+
+  /* ── PUBLICATIONS ── */
+  .pub-list { list-style: none; }
+  .pub-item {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: auto 1fr;
+    gap: 1.5rem; align-items: baseline;
+    opacity: 0; transform: translateX(-15px);
+    transition: opacity .4s, transform .4s;
+  }
+  .pub-item.visible { opacity: 1; transform: none; }
+  .pub-year-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: .68rem; color: var(--gold);
+    white-space: nowrap;
+    padding-top: .1rem;
+  }
+  .pub-title { font-size: 1rem; font-weight: 400; line-height: 1.55; }
+  .pub-venue { font-style: italic; color: var(--muted); font-size: .9rem; }
+
+  /* ── PATENTS ── */
+  .patent-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.2rem;
+  }
+  .patent-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    transition: background .2s;
+  }
+  .patent-card:hover { background: var(--white); }
+  .patent-num {
+    font-family: 'DM Mono', monospace;
+    font-size: .65rem; color: var(--rust); letter-spacing: .07em;
+    margin-bottom: .5rem;
+  }
+  .patent-title { font-size: .95rem; font-weight: 600; line-height: 1.4; }
+  .patent-date { font-family: 'DM Mono', monospace; font-size: .65rem; color: var(--muted); margin-top: .5rem; }
+
+  /* ── ACTIVITIES ── */
+  .activity-cols { columns: 2; gap: 3rem; }
+  .activity-cols ul { list-style: none; padding: 0; break-inside: avoid; }
+  .activity-cols li {
+    padding: .5rem 0 .5rem 1.5rem;
+    border-bottom: 1px dotted var(--border);
+    position: relative;
+    font-size: .95rem;
+  }
+  .activity-cols li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--rust); font-family: 'DM Mono', monospace; font-size: .8rem;
+  }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+  .contact-item { margin-bottom: 1.8rem; }
+  .contact-label {
+    font-family: 'DM Mono', monospace;
+    font-size: .65rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: .4rem;
+  }
+  .contact-val { font-size: 1rem; }
+  .contact-val a { color: var(--rust); text-decoration: none; }
+  .contact-val a:hover { text-decoration: underline; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: .65rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    header { grid-template-columns: 1fr; padding: 90px 1.5rem 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .activity-cols { columns: 1; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Dr. P. Sharma</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#employment">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#publications">Publications</a>
+    <a href="#patents">Patents</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="about">
+  <div class="hero-text">
+    <span class="hero-label">Assistant Professor · CSE · Blockchain &amp; ML</span>
+    <h1>Priyanka<br/><span>Sharma</span></h1>
+    <p class="hero-tagline">Ph.D. Researcher in Blockchain &amp; Machine Learning, IIT Delhi alumna, educator with 13+ years of academic excellence.</p>
+    <div class="hero-ids">
+      <span class="id-pill"><strong>Scopus</strong>&nbsp;57215430847</span>
+      <span class="id-pill"><strong>ORCID</strong>&nbsp;0000-0002-5661-4875</span>
+      <span class="id-pill"><strong>Scholar</strong>&nbsp;VbcgjtgAAAAJ</span>
+      <span class="id-pill"><strong>GATE</strong>&nbsp;Qualified</span>
+      <span class="id-pill"><strong>ACM</strong>&nbsp;Member since 2019</span>
+    </div>
+  </div>
+  <div>
+    <div class="hero-stats">
+      <div class="stat-box">
+        <div class="stat-num">13+</div>
+        <div class="stat-label">Years Teaching</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">16+</div>
+        <div class="stat-label">Publications</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">14+</div>
+        <div class="stat-label">Patents</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">₹9L+</div>
+        <div class="stat-label">Research Funding</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- OBJECTIVE -->
+<section>
+  <div class="section-header">
+    <span class="section-num">00</span>
+    <h2>Objective</h2>
+    <div class="section-rule"></div>
+  </div>
+  <p class="objective-text">To join a reputed academic institution as an Educator, utilizing expertise in student services, curriculum design, and faculty development — building a versatile, goal-driven career that aligns with a passion for excellence, contributing to organisational growth while advancing professional development.</p>
+</section>
+
+<!-- EMPLOYMENT -->
+<section id="employment">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>Employment History</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">July 2019 – Present</div>
+      <div class="timeline-role">Assistant Professor</div>
+      <div class="timeline-org">Manav Rachna International Institute of Research and Studies (MRIIRS), Faridabad</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Aug 2016 – Feb 2017</div>
+      <div class="timeline-role">Assistant Professor, CSE</div>
+      <div class="timeline-org">Lingayas University, Faridabad</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Sept 2013 – June 2014</div>
+      <div class="timeline-role">Assistant Professor, Computer Science</div>
+      <div class="timeline-org">BCIIT, Kalkaji (IP University) · NPTEL Coordinator, Invertis University, Bareilly</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Dec 2012 – Sept 2013</div>
+      <div class="timeline-role">Assistant Professor, Computer Science</div>
+      <div class="timeline-org">Delhi Institute of Advanced Studies, Delhi (IP University)</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Jan 2011 – Jan 2012</div>
+      <div class="timeline-role">Assistant Professor, Computer Science</div>
+      <div class="timeline-org">Apex College of Management, Delhi</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">July 2009 – Jan 2011</div>
+      <div class="timeline-role">Lecturer, Computer Science</div>
+      <div class="timeline-org">Trinity Institute of Professional Studies, Dwarka (GGSIP University)</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>Educational Qualifications</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-degree">Ph.D. in CSE</div>
+      <div class="edu-inst">Blockchain &amp; Machine Learning</div>
+      <div class="edu-year">Ongoing</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">M.Tech – CSE</div>
+      <div class="edu-inst">IIT Delhi</div>
+      <div class="edu-year">2013</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">MCA</div>
+      <div class="edu-inst">MDU (Maharishi Dayanand University)</div>
+      <div class="edu-year">2009</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">B.A. Mathematics (Hons.)</div>
+      <div class="edu-inst">University of Delhi</div>
+      <div class="edu-year">2006</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">Sun Certified Java Programmer</div>
+      <div class="edu-inst">Sun Microsystems</div>
+      <div class="edu-year">86 Percentile</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">GATE Qualified</div>
+      <div class="edu-inst">Computer Science &amp; Engineering</div>
+      <div class="edu-year">–</div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2>Selected Publications</h2>
+    <div class="section-rule"></div>
+  </div>
+  <ul class="pub-list">
+    <li class="pub-item">
+      <span class="pub-year-tag">2025</span>
+      <div>
+        <div class="pub-title">Implementation and Evaluation of AI-based Models for Disease Prediction in EHR Systems</div>
+        <div class="pub-venue">Engineered Science, vol. 36, p. 1656 · doi: 10.30919/es1656</div>
+      </div>
+    </li>
+    <li class="pub-item">
+      <span class="pub-year-tag">2025</span>
+      <div>
+        <div class="pub-title">A Blockchain-Based Secure Framework for Interoperability of Patient Data in EHR</div>
+        <div class="pub-venue">Fusion: Practice and Applications, pp. 23–37 · DOI: 10.54216/FPA.190103</div>
+      </div>
+    </li>
+    <li class="pub-item">
+      <span class="pub-year-tag">2025</span>
+      <div>
+        <div class="pub-title">Enhancing Emergency Response with Cloud-Based Access to Patient Medical Histories</div>
+        <div class="pub-venue">3rd International Conference on Disruptive Technologies (ICDT), Greater Noida · doi: 10.1109/ICDT63985.2025.10986368</div>
+      </div>
+    </li>
+    <li class="pub-item">
+      <span class="pub-year-tag">2025</span>
+      <div>
+        <div class="pub-title">IoT-Enabled Smart Classrooms for Enhanced Learning Environments</div>
+        <div class="pub-venue">CICTN 2025, Ghaziabad · doi: 10.1109/CICTN64563.2025.10932356</div>
+      </div>
+    </li>
+    <li class="pub-item">
+      <span class="pub-year-tag">2023</span>
+      <div>
+        <div class="pub-title">A Study on Existing EHR Models Used for Validating Clinical Records</div>
+        <div class="pub-venue">ICICC 2023, Lecture Notes in Networks and Systems vol. 703 · Springer</div>
+      </div>
+    </li>
+    <li class="pub-item">
+      <span class="pub-year-tag">2023</span>
+      <div>
+        <div class="pub-title">Performance Evaluation of a Secure System for EHR using ECIES Algorithm and Blockchain</div>
+        <div class="pub-venue">Journal of Harbin Engineering, Vol. 44 No. 11</div>
+      </div>
+    </li>
+    <li class="pub-item">
+      <span class="pub-year-tag">2022</span>
+      <div>
+        <div class="pub-title">An Exploratory Analysis of Machine Learning Adaptability in Big Data Analytics Environments</div>
+        <div class="pub-venue">ICIPTM 2022 (2nd International Conference on Innovative Practices in Technology and Management)</div>
+      </div>
+    </li>
+    <li class="pub-item">
+      <span class="pub-year-tag">2021</span>
+      <div>
+        <div class="pub-title">Internet of Things and Blockchain (Book Chapter)</div>
+        <div class="pub-venue">IoT and Blockchain, Wiley · doi: 10.1002/9781119711063.ch13</div>
+      </div>
+    </li>
+    <li class="pub-item">
+      <span class="pub-year-tag">2020</span>
+      <div>
+        <div class="pub-title">C4 Model to Manage Pandemic Using Machine Learning: Curate | Compare | Calculate | Curb</div>
+        <div class="pub-venue">International Journal of Grid and Distributed Computing, Vol. 13, pp. 1882–1898</div>
+      </div>
+    </li>
+    <li class="pub-item">
+      <span class="pub-year-tag">2020</span>
+      <div>
+        <div class="pub-title">Statistical Research of E-Learning Acceptance Transforming the Face of Education</div>
+        <div class="pub-venue">International Journal of Advanced Science and Technology, Vol. 29, pp. 932–941</div>
+      </div>
+    </li>
+    <li class="pub-item">
+      <span class="pub-year-tag">2019</span>
+      <div>
+        <div class="pub-title">A Contemplate on Multi-Factor Authentication</div>
+        <div class="pub-venue">INDIACom 2019 (6th International Conference on Computing for Sustainable Global Development), pp. 824–827</div>
+      </div>
+    </li>
+    <li class="pub-item">
+      <span class="pub-year-tag">2016</span>
+      <div>
+        <div class="pub-title">Big Data Analysis of News and Social Media Content</div>
+        <div class="pub-venue">IJSER, Vol. 7, Issue 12 · ISSN 2229-5518</div>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<!-- PATENTS -->
+<section id="patents">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2>Patents Published &amp; Granted</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="patent-grid">
+    <div class="patent-card">
+      <div class="patent-num">Application No. 202411051932 A · India</div>
+      <div class="patent-title">A Process for BioGas Generation for Sustainable Waste Management</div>
+      <div class="patent-date">Published 26/07/2024</div>
+    </div>
+    <div class="patent-card">
+      <div class="patent-num">Design No. 424299-001 · India</div>
+      <div class="patent-title">IoT-Based Electroconvulsive Therapy Device for Children</div>
+      <div class="patent-date">Published 23/07/2024</div>
+    </div>
+    <div class="patent-card">
+      <div class="patent-num">Design No. 397494-001 · India</div>
+      <div class="patent-title">Medicine Time Reminder Locket</div>
+      <div class="patent-date">Published 13/10/2023</div>
+    </div>
+    <div class="patent-card">
+      <div class="patent-num">Design No. 3999929-001 · India</div>
+      <div class="patent-title">Voice Controlled Universal Remote</div>
+      <div class="patent-date">Published 15/11/2023</div>
+    </div>
+    <div class="patent-card">
+      <div class="patent-num">Design No. 405666-001 · India</div>
+      <div class="patent-title">Smart Juicer</div>
+      <div class="patent-date">Published 25/01/2024</div>
+    </div>
+    <div class="patent-card">
+      <div class="patent-num">Design No. 408024-001 · India</div>
+      <div class="patent-title">Electronic Tattoo</div>
+      <div class="patent-date">Published 19/02/2024</div>
+    </div>
+    <div class="patent-card">
+      <div class="patent-num">Design No. 410197-001 · India</div>
+      <div class="patent-title">Task Efficiency Tracker</div>
+      <div class="patent-date">Published 12/03/2024</div>
+    </div>
+    <div class="patent-card">
+      <div class="patent-num">Design No. 413302-001 · India (Granted 03/07/2023)</div>
+      <div class="patent-title">Behavioral Detection of Suspicious Host Activities Using Deep Learning</div>
+      <div class="patent-date">Published 12/04/2023</div>
+    </div>
+    <div class="patent-card">
+      <div class="patent-num">Design No. 420066-001 · India (Granted 14/06/2024)</div>
+      <div class="patent-title">EV Charging Infrastructure Optimization System</div>
+      <div class="patent-date">Published 12/04/2024</div>
+    </div>
+    <div class="patent-card">
+      <div class="patent-num">Design No. 454963-001 · India (Granted 10/04/2025)</div>
+      <div class="patent-title">Communication System for Secure Walkie-Talkie Transmission</div>
+      <div class="patent-date">Published 12/04/2024</div>
+    </div>
+    <div class="patent-card">
+      <div class="patent-num">No. 2021101961 · Australia</div>
+      <div class="patent-title">Novel Long Range IoT-Based Automatic Dispenser System for Heavy Water Line Flow</div>
+      <div class="patent-date">Term: 8 years from 15 April 2021</div>
+    </div>
+    <div class="patent-card">
+      <div class="patent-num">Design No. 6465100 · UK (Granted 18/09/2025)</div>
+      <div class="patent-title">Machine Learning Enhanced Privacy Cover for Webcam</div>
+      <div class="patent-date">–</div>
+    </div>
+    <div class="patent-card">
+      <div class="patent-num">Design No. 6465101 · UK (Granted 21/08/2025)</div>
+      <div class="patent-title">Artificial Intelligence-Powered Smart Ring</div>
+      <div class="patent-date">–</div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section>
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2>Responsibilities &amp; Activities</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="activity-cols">
+    <ul>
+      <li>ORM SPOC – MRIIRS</li>
+      <li>Central Website Coordinator – MRIIRS</li>
+      <li>Faculty Sponsor &amp; Chairperson, ACM &amp; ACM-W Student Chapters</li>
+      <li>Editor, e-Newsletter, FCA Department</li>
+      <li>Received internal funding of ₹4,05,000 for ML-based study of Air Pollution on Infant Health</li>
+      <li>Received internal funding of ₹2,60,000 for AI-Powered Question Paper Generator</li>
+      <li>Won seed funding of ₹2.5 lacs for two student projects (3D Game Dev &amp; Soil Health Monitor)</li>
+      <li>Organised 1st Women Entrepreneurship Conclave, March 2026</li>
+      <li>SPOC for Marketing &amp; Promotions from Department</li>
+      <li>Practical Examination Superintendent</li>
+      <li>Organiser of Webinars, Quizzes &amp; FDPs</li>
+      <li>NAAC Coordinator for Advanced &amp; Slow Learner Data</li>
+      <li>Speaker – Cloud Computing Seminar (200+ attendees)</li>
+      <li>External Examiner for DBMS, Java, Data Structures</li>
+      <li>Organised FDP on Web Semantics with IIT Delhi &amp; Jamia speakers</li>
+      <li>Headed Entrepreneurship Development Cell (3 projects)</li>
+      <li>Headed Corporate Social Responsibility Cell</li>
+      <li>Certificate of Appreciation – Sharda University Technovation Hackathon (6th edition)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2>Contact</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-item">
+        <div class="contact-label">Institutional Email</div>
+        <div class="contact-val"><a href="mailto:priyanka.sca@mriu.edu.in">priyanka.sca@mriu.edu.in</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Personal Email</div>
+        <div class="contact-val"><a href="mailto:Priyankasharmaiitd2@gmail.com">Priyankasharmaiitd2@gmail.com</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Phone</div>
+        <div class="contact-val"><a href="tel:+919910809356">+91 99108 09356</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Address</div>
+        <div class="contact-val">House No. 2213, Sector 2, Faridabad</div>
+      </div>
+    </div>
+    <div>
+      <div class="contact-item">
+        <div class="contact-label">Google Scholar</div>
+        <div class="contact-val"><a href="https://scholar.google.com/citations?user=VbcgjtgAAAAJ" target="_blank">VbcgjtgAAAAJ</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">ORCID</div>
+        <div class="contact-val"><a href="https://orcid.org/0000-0002-5661-4875" target="_blank">0000-0002-5661-4875</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Scopus ID</div>
+        <div class="contact-val">57215430847</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Current Institution</div>
+        <div class="contact-val">Manav Rachna International Institute of Research and Studies, Faridabad</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Dr. Priyanka Sharma &nbsp;·&nbsp; Academic Portfolio
+</footer>
+
+<script>
+  // Animate timeline and pub items on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.timeline-item, .pub-item').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
